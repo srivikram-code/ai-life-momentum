@@ -377,7 +377,9 @@ Light and dark themes follow the operating system. Desktop shows chat and metric
 ai-life-momentum/
 ├── PROMPT.md                 original brief
 ├── README.md                 setup + run
+├── render.yaml               Render blueprint for the backend
 ├── docs/SPEC.md              this file
+├── docs/VERCEL_DEPLOYMENT.md deploy guide
 ├── backend/
 │   ├── requirements.txt  .env.example  pytest.ini
 │   ├── app/
@@ -399,9 +401,11 @@ ai-life-momentum/
 
 ## 10. Deployment
 
-- **Frontend → Vercel.** Set the project root to `ai-life-momentum/frontend` and set one env var, `NEXT_PUBLIC_API_URL=https://<your-api-host>`. It is a public URL, not a secret.
-- **Backend → a long-running single Python process** (Render, Railway, Fly.io, a VM). Start it with `uvicorn app.main:app --host 0.0.0.0 --port $PORT` and **no `--workers`**. Env: `GOOGLE_API_KEY`, `GEMINI_MODEL`, `CORS_ORIGINS=https://<your-app>.vercel.app`, `APP_TIMEZONE`.
-- **Don't run the backend as Vercel serverless functions.** Each invocation can land on a fresh instance, so static memory would be empty or different on every request. That contradicts the "pick up old data" requirement. If you need that, it's the point to add a real database behind `MemoryStore`.
+Frontend on **Vercel** (root directory `frontend`, env `NEXT_PUBLIC_API_URL`). Backend on **Render** as a single long-running process, configured by [`render.yaml`](../render.yaml).
+
+Serverless hosting (including Vercel's Python functions) isn't used for the backend. Instances come and go, so static memory would be empty or different on every request.
+
+Full click-by-click steps: [VERCEL_DEPLOYMENT.md](VERCEL_DEPLOYMENT.md).
 
 ---
 

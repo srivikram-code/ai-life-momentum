@@ -16,6 +16,8 @@ load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY", "").strip()
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite").strip()
 CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:3000").split(",") if o.strip()]
+# Optional regex, e.g. ^https://ai-life-momentum.*\.vercel\.app$ to also allow Vercel preview deployments
+CORS_ORIGIN_REGEX = os.getenv("CORS_ORIGIN_REGEX", "").strip() or None
 APP_TIMEZONE = ZoneInfo(os.getenv("APP_TIMEZONE", "Asia/Kolkata"))
 
 # Business rules (shown to the user on the dashboard so they are transparent)

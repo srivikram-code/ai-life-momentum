@@ -20,6 +20,7 @@ log = logging.getLogger("momentum.api")
 
 app = FastAPI(title="AI Life Momentum API", version="0.2.0")
 app.add_middleware(CORSMiddleware, allow_origins=config.CORS_ORIGINS,
+                   allow_origin_regex=config.CORS_ORIGIN_REGEX,
                    allow_methods=["*"], allow_headers=["*"])
 
 

@@ -16,7 +16,7 @@ You need Python 3.11+ (tested on 3.14), Node 20+ (tested on 26) and a Gemini API
 **1. Backend** (terminal 1)
 
 ```powershell
-cd ai-life-momentum\backend
+cd backend
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
@@ -29,7 +29,7 @@ Check it at <http://localhost:8000/api/health>. It should show `"gemini_configur
 **2. Frontend** (terminal 2)
 
 ```powershell
-cd ai-life-momentum\frontend
+cd frontend
 npm install
 copy .env.example .env.local
 npm run dev
@@ -42,7 +42,7 @@ Open <http://localhost:3000>.
 ## Tests
 
 ```powershell
-cd ai-life-momentum\backend
+cd backend
 pytest
 ```
 
@@ -62,14 +62,11 @@ pytest
 | Empty audio rejected with a clear message | ✅ |
 | `npm run build`; desktop and 390 px mobile layout; light/dark | ✅ |
 | Live microphone permission prompt | ⚠️ Not automatable here; recording was tested by feeding speech into a real `MediaRecorder` |
-| Vercel deploy | ⚠️ Not deployed; see below |
+| Vercel / Render deploy | ⚠️ Not deployed yet; follow the guide below |
 
 ## Deploy
 
-- **Frontend → Vercel.** Set the root directory to `ai-life-momentum/frontend` and add the env var `NEXT_PUBLIC_API_URL=https://<your-api>`.
-- **Backend → a single long-running process** such as Render, Railway, Fly.io or a VM:
-  - Start command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`.
-  - Env vars: `GOOGLE_API_KEY`, `GEMINI_MODEL`, `CORS_ORIGINS=https://<your-app>.vercel.app`.
-  - Don't use serverless functions or multiple workers: each instance would have its own empty memory.
+Frontend on **Vercel**, backend on **Render** (one always-on process, which static memory needs).
+Step-by-step guide: **[docs/VERCEL_DEPLOYMENT.md](docs/VERCEL_DEPLOYMENT.md)**. The Render setup is in [`render.yaml`](render.yaml).
 
 The Gemini key only ever lives in `backend/.env`, which git ignores.
